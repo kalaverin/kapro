@@ -68,7 +68,7 @@ description = "kapro"
 name = "kapro"
 readme = "README.md"
 requires-python = ">=3.13,<3.16"
-version = "1.0.3"
+version = "1.0.4"
 
 [project.urls]
 Homepage = "https://kalaver.in"
