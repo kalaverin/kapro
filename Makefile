@@ -1,4 +1,4 @@
-.PHONY: lint test publish
+.PHONY: venv lint test publish upgrade
 
 venv:
 	@uv venv --clear
