@@ -6,9 +6,9 @@ venv:
 
 lint:
 	@uv run --quiet \
-  pre-commit run \
-    --config etc/pre-commit.yaml \
-    --all
+	  pre-commit run \
+	--config etc/pre-commit.yaml \
+	--all
 
 test:
 	@PYTHONASYNCIODEBUG=1 \
