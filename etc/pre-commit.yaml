@@ -1,6 +1,6 @@
 ---
 default_language_version:
-  python: python3.12
+  python: python3.13
 
 fail_fast: true
 
@@ -10,13 +10,13 @@ repos:
       - id: lint-black
         name: force black
         entry: uv run --quiet black --diff --color --quiet --line-length 79 --target-version
-          py312 'src/' 'tests/'
+          py313 'src/' 'tests/'
         language: system
         pass_filenames: false
 
       - id: lint-ruff
         name: force ruff
-        entry: uv run --quiet ruff check --quiet 'src/' 'tests/'
+        entry: uv run --quiet ruff check --fix --quiet 'src/' 'tests/'
         language: system
         pass_filenames: false
 
@@ -36,7 +36,7 @@ repos:
 
       - id: check-pyrefly
         name: check pyrefly (bad code detection)
-        entry: uv run --quiet pyrefly check --config etc/lint/pyrefly.toml src
+        entry: uv run --quiet pyrefly check --config etc/lint/pyrefly.toml
         language: system
         pass_filenames: false
 
@@ -61,7 +61,7 @@ repos:
 
       - id: check-refurb
         name: check refurb (bad solutions detection)
-        entry: uv run --quiet refurb --quiet --enable-all --python-version 3.12 --config-file
+        entry: uv run --quiet refurb --quiet --enable-all --python-version 3.13 --config-file
           pyproject.toml --sort filename 'src/' -- --config-file etc/lint/mypy.toml
         language: system
         pass_filenames: false
@@ -132,7 +132,7 @@ repos:
         args:
           - --pytest-test-first
   - repo: https://github.com/sirosen/texthooks
-    rev: 0.7.1
+    rev: 1.0.0
     hooks:
       - id: fix-spaces
         name: replace multiple spaces with a single space
@@ -141,7 +141,7 @@ repos:
       - id: forbid-bidi-controls
         name: forbid bidirectional control characters
   - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
-    rev: v2.16.0
+    rev: v2.17.0
     hooks:
       - id: pretty-format-ini
         name: pretty format ini files
@@ -182,12 +182,12 @@ repos:
         name: remove tabs
         exclude: (Makefile)$
   - repo: https://github.com/asottile/pyupgrade
-    rev: v3.21.2
+    rev: v3.22.0
     hooks:
       - id: pyupgrade
         name: upgrade python syntax
         args:
-          - --py312-plus
+          - --py313-plus
   - repo: https://github.com/MarcoGorelli/absolufy-imports
     rev: v0.3.1
     hooks:

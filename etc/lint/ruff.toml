@@ -5,7 +5,7 @@ exclude = [
 line-length = 79
 namespace-packages = ["src/zx"]
 output-format = "full"
-target-version = "py312"
+target-version = "py313"
 
 [lint]
 ignore = [
@@ -103,15 +103,7 @@ multiline-quotes = "double"
 
 [lint.isort]
 force-to-top = []  # used for override special importers in tests/
-known-first-party = [
-  "charded",
-  "kain",
-  "kalib",
-  "zx",
-  "kasha",
-  "kashasa",
-  "kuit"
-]
+known-first-party = ["zx"]
 relative-imports-order = "closest-to-furthest"
 section-order = [
   "future",
